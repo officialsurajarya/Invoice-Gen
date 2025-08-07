@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1>
+            📄 Ultimate Invoice Generator
+        </h1>
+        <p>Create professional invoices with live preview and instant PDF download</p>
+    </div>
+
+    <div class="container">
+        <div class="form-section">
+            <div class="section-title">Invoice Details</div>
+
+            <div class="form-group">
+                <label for="companyName">Company Name</label>
+                <input type="text" id="companyName" placeholder="Your Company Name" value="My Shop">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="hello@myshop.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="+1234567890">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="companyAddress">Company Address</label>
+                <textarea id="companyAddress" placeholder="Enter your company address"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="invoiceNumber">Invoice Number</label>
+                    <input type="text" id="invoiceNumber" placeholder="INV-001" value="INV-001">
+                </div>
+                <div class="form-group">
+                    <label for="invoiceDate">Invoice Date</label>
+                    <input type="date" id="invoiceDate">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">Bill To</div>
+
+            <div class="form-group">
+                <label for="clientName">Client Name</label>
+                <input type="text" id="clientName" placeholder="Client Name">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="clientEmail">Client Email</label>
+                    <input type="email" id="clientEmail" placeholder="client@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Client Phone</label>
+                    <input type="tel" id="clientPhone" placeholder="+1234567890">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="clientAddress">Client Address</label>
+                <textarea id="clientAddress" placeholder="Enter client address"></textarea>
+            </div>
+
+            <div class="section-title">Invoice Items</div>
+
+            <div class="items-section">
+                <div id="itemsContainer"></div>
+                <button class="add-item-btn" onclick="addItem()">+ Add Item</button>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="discount">Discount (%)</label>
+                    <input type="number" id="discount" placeholder="0" min="0" max="100" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="tax">Tax (%)</label>
+                    <input type="number" id="tax" placeholder="0" min="0" max="100" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" placeholder="Additional notes or terms..."></textarea>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-header">
+                <div class="preview-title">Live Preview</div>
+                <button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+            </div>
+
+            <div class="invoice-preview" id="invoicePreview">
+                <div class="invoice-header">
+                    <div class="company-info">
+                        <h3 id="previewCompanyName">My Shop</h3>
+                        <p id="previewEmail"></p>
+                        <p id="previewPhone"></p>
+                        <p id="previewCompanyAddress"></p>
+                    </div>
+                    <div class="invoice-title">
+                        <h2>INVOICE</h2>
+                        <p id="previewInvoiceNumber">INV-001</p>
+                        <p>Date: <span id="previewInvoiceDate"></span></p>
+                        <p>Due: <span id="previewDueDate"></span></p>
+                    </div>
+                </div>
+
+                <div class="invoice-meta">
+                    <div class="bill-to">
+                        <h4>Bill To:</h4>
+                        <p id="previewClientName"></p>
+                        <p id="previewClientEmail"></p>
+                        <p id="previewClientPhone"></p>
+                        <p id="previewClientAddress"></p>
+                    </div>
+                </div>
+
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItemsTable">
+                    </tbody>
+                </table>
+
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="previewSubtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount:</span>
+                        <span id="previewDiscount">-$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="previewTax">$0.00</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total:</span>
+                        <span id="previewTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <h4>Notes:</h4>
+                    <p id="previewNotes"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
